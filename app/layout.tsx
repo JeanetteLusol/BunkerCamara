@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import MonsterTunnelShaders from "@/components/ui/monster-tunnel";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,10 +25,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Rye&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} rye-regular bg-transparent antialiased`}
       >
-        {children}
+        <div className="pointer-events-none fixed inset-0 z-0">
+          <MonsterTunnelShaders speed={0.2} rotationSpeed={0.75} intensity={1.15} />
+        </div>
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );
